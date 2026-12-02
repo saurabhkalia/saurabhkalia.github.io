@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>National Parks Seasonal Demand Analysis | Saurabh Kalia</title>
+  <meta name="description" content="Campground-demand forecasting with local seasonal models, baseline evaluation, resilient fallbacks, and enriched outputs for Tableau dashboards.">
+  <meta name="theme-color" content="#24654e">
+  <meta property="og:title" content="National Parks Seasonal Demand Analysis | Saurabh Kalia">
+  <meta property="og:description" content="Campground-demand forecasting with local seasonal models, baseline evaluation, resilient fallbacks, and enriched outputs for Tableau dashboards.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/academic.css">
+  <script src="../assets/config.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+</head>
+<body data-root="../">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="shell"><a class="wordmark" href="../index.html#about">Saurabh Kalia</a><nav aria-label="Main navigation"><a href="../index.html#about">Home</a>
+<a href="../index.html#research">Research</a>
+<a href="../index.html#projects">Projects</a>
+<a href="../index.html#experience">Experience</a>
+<a href="../index.html#cv">CV</a>
+<a href="../index.html#contact">Contact</a></nav></div></header>
+  <main id="main" class="shell"><div class="project-hero">
+  <a class="breadcrumb" href="../index.html#projects">Back to selected work</a>
+  <p class="label">Team data and visual analytics project · Fall 2026</p>
+  <h1>National Parks Seasonal Demand Analysis</h1>
+  <p class="lead">Campground-demand forecasting with local seasonal models, baseline evaluation, resilient fallbacks, and enriched outputs for Tableau dashboards.</p>
+  <dl class="project-facts"><div><dt>Context</dt><dd>CSE 6242 · Data &amp; Visual Analytics · Georgia Tech</dd></div><div><dt>My role</dt><dd>Data integration, forecasting engine, and model evaluation</dd></div><div><dt>Status</dt><dd>Forecasting engine implemented</dd></div></dl>
+</div>
+<section class="section"><div class="prose"><h2>Problem and data</h2><p>The project forecasts seasonal campground demand using 208 weeks of Recreation.gov reservation data spanning FY2022–FY2025. Facilities differ in demand and seasonality, so the workflow uses local models and evaluates results across those tiers. Models were trained on FY2022–FY2024 and tested on the held-out FY2025 data.</p></div></section>
+<section class="section"><div class="prose"><h2>My contribution</h2><p>I built a modular forecasting engine using pandas and statsmodels, trained local models, implemented convergence-safe fitting and fallback logic, and merged forecasts with enriched facility-hierarchy metadata for interactive Enterprise Tableau dashboards.</p></div></section>
+<section class="section"><div class="prose"><h2>Models and implementation</h2><p>The modular engine produces 52-week forecasts for 293 campgrounds using local seasonal models. The initial SARIMA configuration was (1,1,1)(1,0,0,52); the revised configuration was (0,0,0)(0,1,1,52). Evaluation used FY2022–FY2024 for training and FY2025 for testing, with RMSE and MASE assessed across demand and seasonality tiers. A seasonal-naive baseline was also included in the benchmarking.</p>
+<p>The pipeline uses relaxed stationarity constraints, automated seasonal-naive fallbacks for sparse sites, and consistent zero-flooring. These controls support resilient output when facilities have limited data or one-off closures.</p></div></section>
+<section class="section"><div class="prose"><h2>Reported evaluation results</h2><div class="table-scroll"><table class="research-table"><thead><tr><th scope="col">Measure</th><th scope="col">Reported result</th></tr></thead><tbody><tr><td>Training / test split</td><td>FY2022–FY2024 / FY2025</td></tr><tr><td>System-wide RMSE</td><td>57% lower for the revised SARIMA run than for the initial SARIMA run</td></tr><tr><td>Median MASE</td><td>1.52 → 1.01</td></tr><tr><td>Forecast horizon</td><td>52 weeks</td></tr><tr><td>Local models</td><td>293</td></tr></tbody></table></div><p>The 57% reduction compares the revised SARIMA configuration with the initial SARIMA configuration on the FY2025 test period. It is not a reduction relative to the seasonal-naive baseline. The median MASE change is reported from the project evaluation.</p></div></section>
+<section class="section"><div class="prose"><h2>Limitations and next questions</h2><p>Sparse histories, facility closures, and variation in seasonal demand complicate local forecasting. Aggregate results can conceal differences among facilities. Further evaluation should examine facility-level errors, demand and seasonality tiers, and performance across additional test years.</p></div></section><div class="next-page"><a href="../index.html#projects">Browse all projects</a></div></main>
+  <footer><div class="shell footer-inner"><span>© Saurabh Kalia</span><span>Last updated <span data-updated>December 2, 2026</span></span></div></footer>
+</body>
+</html>

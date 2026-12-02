@@ -29,3 +29,59 @@ h2{font-size:21px;letter-spacing:-.3px;border-bottom:0;padding-bottom:0;margin-t
   border: 1px solid #b7c9b2;
   border-radius: 50%;
 }
+
+/* Content and accessibility refinements for the December update. */
+.profile > div { min-width: 0; }
+.profile-photo {
+  display: block;
+  width: 100%;
+  max-width: 155px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid #b7c9b2;
+  border-radius: 50%;
+}
+.profile-kicker { font-size: .75rem; }
+.entry h3 a { color: var(--ink); text-decoration: none; }
+.entry h3 a:hover { color: var(--green); text-decoration: underline; }
+.entry-bottom { flex-wrap: wrap; font-size: .875rem; }
+.entry-bottom a { font-size: .875rem; }
+.label, .card-kind { font-size: .75rem !important; }
+.project-facts dt { font-size: .75rem; }
+.project-facts dd { font-size: .875rem; }
+.selected-list .project-card { height: 100%; }
+.selected-list .card-body { min-height: 205px; }
+.card-thumbnail {
+  display: block;
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+  background: #f0f5ed;
+  padding: 10px;
+}
+.card-cta { font-size: .875rem !important; }
+.project-figure { margin: 24px 0; padding: 20px; border: 1px solid var(--line); background: white; border-radius: 8px; }
+.project-figure img { display: block; width: 100%; height: auto; }
+.project-figure figcaption { font-size: .8125rem; color: var(--muted); margin-top: 15px; }
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.research-table td { overflow-wrap: break-word; }
+.contact-list dd { overflow-wrap: anywhere; }
+.prose li { margin: 0 0 10px; }
+.prose p, .prose li { font-size: 1rem; }
+.project-hero h1 { overflow-wrap: break-word; }
+@media (max-width: 600px) {
+  .profile { grid-template-columns: 90px minmax(0, 1fr); }
+  .profile h1 { font-size: 1.65rem; }
+  .profile-kicker { font-size: .6875rem; letter-spacing: .4px; }
+  .research-line, .affiliation { font-size: .8125rem; }
+  .quick-links { gap: 20px; }
+  .selected-list .card-body { min-height: 0; }
+  .entry { padding: 18px; }
+  .project-figure { padding: 12px; margin-left: 0; margin-right: 0; }
+  .project-facts { gap: 16px; }
+}
+@media (max-width: 360px) {
+  .profile { grid-template-columns: 1fr; }
+  .profile-photo { max-width: 90px; }
+}
